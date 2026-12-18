@@ -221,6 +221,23 @@ SM Type Test does not collect or upload your typing data. The only network use o
 
 - If the Windows app closes unexpectedly, it writes details to `crash.log` in the `.smtt` folder. Please attach it when you report an issue.
 - Report problems at [github.com/bonanto/smtt/issues](https://github.com/bonanto/smtt/issues).
+- If app prompts to send a crash report, Do send.
+
+## UPDATE TROUBLESHOOT FOR OLDER/OFFLINE WINDOWS VERSIONS 
+
+**Due to Root Certificate issues on Older or Unpatched or Non-updated Windows versions** sometimes Updates may not be downloaded or even fetched. Clicking **Check** for updates may show some thing like **Could not establish secure connection...** In that case, Right click the start button and select : **PowerShell (Admin)** or **Terminal (Admin)**.
+
+Now, copy-paste these two commands one after another into PowerShell/Termina and press Enter. Wait for one to finish, then the next. To paste, just Right Click in PoweShell/Terminal. 
+
+`certutil -generateSSTFromWU roots.sst`
+
+wait until it finishes, then
+
+`Import-Certificate -FilePath .\roots.sst -CertStoreLocation Cert:\LocalMachine\Root`
+
+again wait until it finishes. you will see a long list of certificate import. 
+
+Now Open **SM Type Test** again. Go to **Settings > About and Update > Check for Update**. It will fetch the update successfully. Download and Install. Update Installs Automatically at next launch. So, Close app and open again. Update will be installed.
 
 ## Third-party software & Licenses
 
